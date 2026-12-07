@@ -16,10 +16,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .burger{display:none;background:none;border:0;color:var(--tx);font-size:24px}
 .hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden}
 .hero .bgimg{position:absolute;right:0;top:0;width:65%;height:100%;background-size:cover;background-position:top center;mask-image:linear-gradient(90deg,transparent,#000 40%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%)}
-.hero .brush{position:absolute;right:22%;top:25%;width:160px;height:220px;background:var(--or);opacity:.85;transform:skewX(-20deg) rotate(8deg);clip-path:polygon(10% 0,100% 8%,85% 100%,0 90%)}
-.hero .in{position:relative;z-index:2;padding:50px 0}
+.hero .brush{position:absolute;left:36%;top:18%;width:70px;height:260px;background:linear-gradient(180deg,var(--or),transparent);opacity:.8;transform:skewX(-20deg) rotate(8deg);clip-path:polygon(10% 0,100% 8%,85% 100%,0 90%)}
+.hero .in{position:relative;z-index:2;padding:50px 20px;width:100%}
 .kick{letter-spacing:3px;font-size:13px;display:flex;align-items:center;gap:12px}.kick:after{content:"";width:70px;height:2px;background:var(--or)}
-.hero h1{font:800italic clamp(54px,9vw,96px)/1 'Barlow Condensed';letter-spacing:-1px;margin:10px 0 16px}
+.hero h1{font-style:italic;font-weight:800;font-size:clamp(54px,9vw,96px);line-height:1;font-family:'Barlow Condensed',sans-serif;letter-spacing:-1px;margin:10px 0 16px}
 .hero h1 .o{font-family:'Kaushan Script';font-weight:400;color:var(--or);font-style:normal;letter-spacing:0}
 .hero p.tg{font-size:clamp(18px,2.4vw,26px);color:#ddd;max-width:520px;white-space:pre-line}
 .btns{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
