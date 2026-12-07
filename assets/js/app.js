@@ -12,7 +12,11 @@ const cats=['All',...new Set(D.gallery.map(g=>g.cat))];let cur='All';
 function draw(){$('chips').innerHTML=cats.map(c=>`<button class="chip ${c==cur?'on':''}" onclick="cur='${c}';draw()">${c}</button>`).join('');
 $('grid').innerHTML=D.gallery.map((g,i)=>({g,i})).filter(x=>cur=='All'||x.g.cat==cur).map(({g,i})=>{const id=ytId(g.url),th=g.image?imgUrl(g.image):(id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:imgUrl(g.url));
 return`<div class="g" onclick="openM(${i})" role="button" tabindex="0"><div class="ph" ${th?`style="background-image:url('${th}')"`:''}></div>${g.type=='video'?'<span class="pl">▶</span>':''}<span class="vw">👁 ${g.views||''}</span></div>`}).join('')||'<p style="color:var(--mu)">Nothing here yet.</p>'}
-function openM(i){const g=D.gallery[i],id=ytId(g.url);$('mb').innerHTML=g.type=='video'&&id?`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<img src="${imgUrl(g.image||g.url)}" alt="${g.title}">`;$('md').classList.add('on')}
+function openM(i){const g=D.gallery[i],id=ytId(g.url),fb=/facebook\.com|fb\.watch/.test(g.url||'');let h;
+if(g.type=='video'&&id)h=`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`;
+else if(g.type=='video'&&fb)h=`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(g.url)}&show_text=false&autoplay=true" style="width:min(100%,45vh);height:80vh;aspect-ratio:auto;margin:auto;display:block" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe><p style="text-align:center;margin-top:12px"><a class="btn f sm" href="${g.url}" target="_blank" rel="noopener">Watch on Facebook</a></p>`;
+else h=`<img src="${imgUrl(g.image||g.url)}" alt="${g.title}">`;
+$('mb').innerHTML=h;$('md').classList.add('on')}
 function closeM(){$('md').classList.remove('on');$('mb').innerHTML=''}
 document.addEventListener('keydown',e=>e.key=='Escape'&&closeM());draw();
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.05});
