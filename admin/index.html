@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Rigan Speaks</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+<style>#app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}#app[hidden]{display:none}aside{background:var(--bg2);padding:18px;border-right:1px solid var(--bd);position:sticky;top:0;height:100vh;overflow:auto}
+aside button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--tx);padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit}aside button.on,aside button:hover{background:var(--or)}
+main#m{padding:24px;max-width:900px}.box2{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--mu);margin:10px 0 4px}input,textarea,select{width:100%;padding:10px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);border-radius:8px;font:inherit}textarea{min-height:80px}
+.th{height:70px;width:110px;border-radius:8px;margin-top:6px;background:#222 center/cover}.bar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.bar button{padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}.bar .d{color:#ff6b6b}
+#login{max-width:340px;margin:12vh auto}#toast{position:fixed;bottom:20px;right:20px;background:var(--or);padding:10px 18px;border-radius:10px;display:none}
+@media(max-width:800px){#app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px}aside button{width:auto}}</style></head><body>
+<div id="login" class="box2"><h2>Admin login</h2><label>Password</label><input type="password" id="pw" onkeydown="event.key=='Enter'&&go()"><div class="bar"><button class="btn f" onclick="go()">Sign in</button></div><p style="font-size:11px;color:var(--mu);margin-top:10px">Default password: rigan123 (change it in Settings). This is a temporary browser-side login; Supabase Auth replaces it later.</p></div>
+<div id="app" hidden><aside><div class="logo" style="margin-bottom:14px"><b>R</b> ADMIN</div><div id="nav"></div><button onclick="location.href='../index.html'">↗ View site</button><button onclick="out()">Sign out</button></aside><main id="m"></main></div><div id="toast">Saved</div>
+<script src="../assets/js/store.js"></script><script src="admin.js"></script></body></html>
