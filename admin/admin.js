@@ -3,7 +3,7 @@ const S={
 hero:{l:'Hero',f:[['kicker','Top line'],['title1','Title (white)'],['title2','Title (orange)'],['tagline','Tagline','ta'],['btn1','Button 1'],['btn2','Button 2'],['quote','Quote','ta'],['image','Hero portrait','img']]},
 about:{l:'About',f:[['title','Heading'],['name','Name (script)'],['text','Biography','ta'],['image','Portrait','img']]},
 what:{l:'What I Do',list:1,f:[['icon','Icon (emoji)'],['title','Title']],n:{icon:'⭐',title:'New'}},
-gallery:{l:"Rigan's World",list:1,f:[['title','Title'],['cat','Category'],['type','Type','sel',['photo','video']],['url','YouTube link (video) or Drive link (photo)'],['image','Thumbnail / photo','img'],['views','Views label']],n:{title:'New item',cat:'Moments',type:'photo',url:'',image:'',views:''}},
+gallery:{l:"Rigan's World",list:1,f:[['title','Title'],['cat','Category'],['type','Type','sel',['photo','video']],['url','YouTube / Facebook reel link (video) or Drive link (photo)'],['image','Thumbnail / photo','img'],['views','Views label']],n:{title:'New item',cat:'Moments',type:'photo',url:'',image:'',views:''}},
 journey:{l:'Journey',list:1,f:[['year','Year'],['title','Title'],['text','Description','ta'],['image','Image','img']],n:{year:'2025',title:'New milestone',text:'',image:''}},
 events:{l:'Events',list:1,f:[['day','Day'],['month','Month'],['title','Title'],['place','Location'],['tag','Tagline'],['image','Poster','img']],n:{day:'1',month:'JAN',title:'New event',place:'',tag:'',image:''}},
 social:{l:'Social & Contact',f:[['youtube','YouTube URL'],['facebook','Facebook URL'],['instagram','Instagram URL'],['tiktok','TikTok URL'],['email','Email (mailto:you@mail.com)']]},
