@@ -7,7 +7,7 @@ gallery:{l:"Rigan's World",list:1,f:[['title','Title'],['cat','Category'],['type
 journey:{l:'Journey',list:1,f:[['year','Year'],['title','Title'],['text','Description','ta'],['image','Image','img']],n:{year:'2025',title:'New milestone',text:'',image:''}},
 events:{l:'Events',list:1,f:[['day','Day'],['month','Month'],['title','Title'],['place','Location'],['tag','Tagline'],['image','Poster','img']],n:{day:'1',month:'JAN',title:'New event',place:'',tag:'',image:''}},
 social:{l:'Social & Contact',f:[['youtube','YouTube URL'],['facebook','Facebook URL'],['instagram','Instagram URL'],['tiktok','TikTok URL'],['email','Email (mailto:you@mail.com)']]},
-site:{l:'Settings',f:[['password','Admin password'],['footer','Footer text']]}};
+site:{l:'Settings',f:[['footer','Footer text']]}};
 let tab='hero';
 const esc=s=>String(s??'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const isData=v=>String(v||'').startsWith('data:');
@@ -23,12 +23,12 @@ function render(){$('nav').innerHTML=Object.keys(S).map(k=>`<button class="${k==
  h+=`<div class="bar"><button class="btn f" onclick="save()">Save changes</button></div>`;$('m').innerHTML=h}
 function ref(p){const a=p.split('.');let o=D;for(let i=0;i<a.length-1;i++)o=o[a[i]];return[o,a[a.length-1]]}
 function collect(){document.querySelectorAll('[data-p]').forEach(e=>{const[o,k]=ref(e.dataset.p);if(e.dataset.img&&e.value===''&&isData(o[k]))return;o[k]=e.value})}
-function save(){collect();if(Store.save(D)){const t=$('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}}
+async function save(){collect();if(await Store.save(D)){const t=$('toast');t.style.display='block';setTimeout(()=>t.style.display='none',1800)}}
 async function up(el,path){collect();const f=el.files[0];if(!f)return;const[o,k]=ref(path);o[k]=await compress(f);render()}
 const add=()=>{collect();D[tab].push({...S[tab].n});render()},del=i=>{if(confirm('Delete this item?')){collect();D[tab].splice(i,1);render()}},mv=(i,d)=>{collect();const a=D[tab],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];render()};
 const exp=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='rigan-backup.json';a.click()};
 const restore=el=>{const r=new FileReader;r.onload=()=>{try{D=JSON.parse(r.result);Store.save(D);render()}catch(e){alert('Invalid backup file')}};r.readAsText(el.files[0])};
-function go(){if($('pw').value===D.site.password){sessionStorage.a=1;start()}else alert('Wrong password')}
-const out=()=>{sessionStorage.removeItem('a');location.reload()};
-function start(){$('login').hidden=true;$('app').hidden=false;render()}
-if(sessionStorage.a)start();
+async function go(){const c=Store.sb();if(!c)return alert('Set SB_URL and SB_KEY in js/config.js');const{error}=await c.auth.signInWithPassword({email:$('em').value,password:$('pw').value});if(error)return alert('Login failed: '+error.message);start()}
+async function out(){await Store.sb().auth.signOut();location.reload()}
+async function start(){const c=Store.sb(),{data}=await c.from('admin_users').select('user_id').maybeSingle();if(!data){await c.auth.signOut();return alert('This account is not an admin. Add it to admin_users (see database/schema.sql).')}$('login').hidden=true;$('app').hidden=false;await Store.init();D=Store.load();render()}
+if(Store.sb())Store.sb().auth.getSession().then(({data})=>data.session&&start());
