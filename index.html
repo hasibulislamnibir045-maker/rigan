@@ -6,28 +6,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Kaushan+Script&family=Mrs+Saint+Delafield&family=Playfair+Display:ital@1&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css"></head><body>
 <div class="prog" id="prog"></div>
-<nav id="nav"><div class="wrap"><a class="logo" href="#home"><b>R</b> RIGAN <b>SPEAKS</b></a>
+<nav id="nav"><div class="wrap"><a class="logo" href="#home" id="lg"></a>
 <div class="menu" id="menu"><a class="on" href="#home">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#world">Rigan's World</a><a href="#events">Events</a><a href="#meet">Meet Rigan</a><a href="#" data-soon>Media</a><a href="#" data-soon>Blog</a><a href="#contact">Contact</a></div>
 <div class="soc nav-soc" id="navsoc"></div><button class="burger" onclick="menu.classList.toggle('on')" aria-label="Menu">☰</button></div></nav>
-<header class="hero" id="home"><div class="bgimg ph" id="hImg"></div><div class="brush"></div><div class="sig">Rigan</div>
+<header class="hero" id="home"><div class="bgimg ph" id="hImg"></div><div class="sig">Rigan</div>
 <div class="wrap in"><div class="kick" id="hK"></div><h1><span id="hT1"></span> <span class="o" id="hT2"></span></h1><p class="tg serif" id="hTg"></p>
-<div class="btns"><a class="btn f" href="#journey" id="hB1"></a><a class="btn w" href="#latest" id="hB2"></a></div></div><div class="quote serif" id="hQ"></div></header>
+<div class="btns"><a class="btn f" href="#journey" id="hB1"></a><a class="btn w" href="#latest" id="hB2"></a><div class="scrl"><i></i>Scroll to explore</div></div></div><div class="quote serif" id="hQ"></div></header>
 <main class="wrap"><div class="stats" id="stats"></div>
 <div class="row2" id="about"><div class="card about"><div class="pic ph" id="aImg"></div><div><h2 class="serif"><span id="aT"></span> <span class="script" id="aN"></span></h2><p id="aP"></p><a class="btn sm" href="#journey">Know More →</a></div></div>
 <div><h2 class="t">What I Do</h2><div class="what" id="what"></div></div></div>
 <section class="sec" id="latest"><div class="latest"><div class="lv" id="lv" role="button" tabindex="0"><div class="ph" id="lImg"></div><span class="pl">▶</span></div><div><h2 class="serif" id="lT"></h2><p id="lS"></p><a class="btn f" href="#world">More stories</a></div></div></section>
 <section class="sec" id="world"><div class="head"><h2 class="serif">Rigan's <span class="script">World</span></h2><div class="chips" id="chips"></div></div><div class="grid" id="grid"></div></section>
-<section class="sec" id="photos"><div class="head"><h2 class="serif">Photo <span class="script">Gallery</span></h2><div class="chips" id="pchips"></div></div><div class="mas" id="mas"></div><div class="more" id="more"></div></section>
-<section class="three" id="journey"><div><h2 class="serif" style="font-size:30px">My <span class="script">Journey</span></h2><p style="color:#ccc;margin:8px 0 20px">A journey of growth, challenges and achievements.</p><a class="btn sm" href="#journey">View Timeline →</a></div>
+<section class="sec" id="photos"><div class="head"><h2 class="serif">Photo <span class="script">Gallery</span></h2><div class="chips" id="pchips"></div></div><div class="pg" id="mas"></div><div class="more" id="more"></div></section>
+<section class="three j" id="journey"><div><h2 class="serif" style="font-size:30px">My <span class="script">Journey</span></h2><p style="color:#ccc;margin:8px 0 20px">A journey of growth, challenges and achievements.</p><a class="btn sm" href="#journey">View Timeline →</a></div>
 <div><div class="tl" id="tl"></div></div><div class="card qc"><p class="serif" id="jq"></p><span>Rigan</span></div></section>
 <section class="sec" id="meet"><div class="mh"><h2 class="serif" id="mT"></h2><p class="script" style="font-size:22px" id="mS"></p><p id="mX"></p></div>
 <div class="meet"><div class="card"><h3>Book an Appointment</h3><p>Request a personal meeting with Rigan.</p><button class="btn f" onclick="openForm('appointment')">Request a Meeting</button></div>
 <div class="card"><h3>Youth Sports Initiative</h3><p>Have an idea to improve sports and opportunities for young people in your area? Share your proposal with us.</p><button class="btn f" onclick="openForm('initiative')">Submit Your Idea</button></div></div>
 <p style="text-align:center;margin-top:16px"><a href="#" class="mu" onclick="openTrack();return false">Already sent a request? Track it →</a></p><div class="pi" id="pi"></div></section>
+<section class="sec" id="voices" hidden><div class="head"><h2 class="serif">Kind <span class="script">Words</span></h2></div><div class="voices" id="vs"></div></section>
 <section class="three" id="events" style="border:0"><div class="cwrap" style="grid-column:1/3"><h2 class="serif" style="font-size:28px">Upcoming <span class="script">Events</span></h2><div id="evs"></div></div>
 <div class="cwrap" id="contact"><h2 class="serif" style="font-size:26px">Connect With <span class="script">Rigan</span></h2><p>Let's stay connected!</p><div class="soc" id="csoc"></div><a class="btn sm" id="mail">✉ Contact Me →</a></div></section></main>
-<footer><div class="wrap"><div class="logo"><b>R</b> RIGAN <b>SPEAKS</b></div><form id="sub"><input type="email" required placeholder="Your Email Address"><button>Subscribe</button></form><div style="font-size:11px;color:var(--mu)" id="ft"></div><div class="soc" id="fsoc"></div></div></footer>
-<button class="btn f fab" onclick="openForm('appointment')">Book a Meeting</button><button class="top" id="top" onclick="scrollTo({top:0})" aria-label="Back to top">↑</button>
+<footer id="ftr"><div class="wrap"><div class="logo" id="flg"></div><form id="sub"><input type="email" required placeholder="Your Email Address"><button>Subscribe</button></form><div style="font-size:11px;color:var(--mu)" id="ft"></div><div class="soc" id="fsoc"></div></div></footer>
+<button id="fab" class="btn f fab off" onclick="openForm('appointment')">Book a Meeting</button><button class="top" id="top" onclick="scrollTo({top:0})" aria-label="Back to top">↑</button>
 <div class="soon" id="soon"><b>Coming soon</b>This feature is still under development.</div>
 <div class="fm" id="fm" onclick="if(event.target==this)closeF()"><div class="fbx"><button class="x" onclick="closeF()" aria-label="Close">×</button><div id="fb"></div></div></div>
 <div class="modal" id="md" onclick="if(event.target==this)closeM()"><button class="x" onclick="closeM()">×</button><div class="box" id="mb" style="position:relative;max-width:900px;width:100%;border:0;padding:0"></div></div>
