@@ -9,8 +9,9 @@ const P={dumbbell:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',ball:'<circ
 const guess=w=>P[w.icon]?w.icon:/fit|well/i.test(w.title)?'dumbbell':/sport/i.test(w.title)?'ball':/social/i.test(w.title)?'people':/travel|life/i.test(w.title)?'plane':/convers|stor/i.test(w.title)?'mic':'star';
 $('what').innerHTML=D.what.map(w=>`<div class="card"><i><svg viewBox="0 0 24 24">${P[guess(w)]}</svg></i>${esc(w.title)}</div>`).join('');
 $('stats').innerHTML=D.stats.map(s=>`<div><b data-n="${esc(s.num)}">0</b><b>${esc(s.suffix)}</b><span>${esc(s.label)}</span></div>`).join('');
-const S=D.social,ic={youtube:'▶',facebook:'f',instagram:'◎',tiktok:'♪',email:'✉'};
+const S=D.social,ic={youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 8.5a3 3 0 00-2-2C18 6 12 6 12 6s-6 0-8 .5a3 3 0 00-2 2C1.5 10 1.5 12 1.5 12s0 2 .5 3.5a3 3 0 002 2C6 18 12 18 12 18s6 0 8-.5a3 3 0 002-2c.5-1.5.5-3.5.5-3.5s0-2-.5-3.5zM10 15V9l5 3z"/></svg>',facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-3 0-4.5 1.8-4.5 4.5V8H7v3.5h2.5V22H14V11.5h2.7L17 8z"/></svg>',instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2"/></svg>',tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3c.3 2.3 1.7 3.8 4 4v3.2c-1.4 0-2.8-.4-4-1.2V15a6 6 0 11-6-6c.3 0 .7 0 1 .1v3.3a2.8 2.8 0 102 2.6V3z"/></svg>',email:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
 const soc=Object.keys(ic).map(k=>`<a href="${S[k]||'#'}" target="_blank" rel="noopener" aria-label="${k}">${ic[k]}</a>`).join('');
+const lg=(D.site.logo?`<img class="lgi" src="${imgUrl(D.site.logo)}" alt="">`:'<b>R</b>')+' RIGAN <b>SPEAKS</b>';$('lg').innerHTML=lg;$('flg').innerHTML=lg;if(D.site.logo){const fv=document.querySelector('link[rel=icon]');if(fv)fv.href=imgUrl(D.site.logo)}
 ['navsoc','csoc','fsoc'].forEach(i=>$(i).innerHTML=soc);$('mail').href=S.email;$('ft').textContent=D.site.footer;
 $('tl').innerHTML=D.journey.map(j=>`<div><b>${esc(j.year)}</b><span>${esc(j.title)}</span></div>`).join('')+'<div><b>…</b><span>And many more…</span></div>';
 $('evs').innerHTML=D.events.map(e=>`<div class="ev"><div class="ph" ${e.image?`style="background-image:url('${imgUrl(e.image)}')"`:''}></div><div class="d">${esc(e.day)}<small>${esc(e.month)}</small></div><div class="c"><b>${esc(e.title)}</b><br>📍 ${esc(e.place)}<br><i class="serif" style="color:var(--or2)">${esc(e.tag)}</i></div></div>`).join('')||'<p style="color:var(--mu)">No upcoming events.</p>';
@@ -26,7 +27,8 @@ return`<div class="g" onclick="play(D.gallery[${i}])" role="button" tabindex="0"
 function show(x){$('mb').innerHTML=x;$('md').classList.add('on')}
 function play(g){const id=ytId(g.url),fb=/facebook\.com|fb\.watch/.test(g.url||'');
 if(g.type=='video'&&id)return show(`<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" allow="autoplay;fullscreen" allowfullscreen></iframe>`);
-if(g.type=='video'&&fb)return show(`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(g.url)}&show_text=false&autoplay=true" style="width:min(100%,45vh);height:80vh;aspect-ratio:auto;margin:auto;display:block" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe><p style="text-align:center;margin-top:12px"><a class="btn f sm" href="${g.url}" target="_blank" rel="noopener">Watch on Facebook</a></p>`);
+if(g.type=='video'&&fb){const ok=/(?:reel\/|videos\/|v=)\d{8,}/.test(g.url),m=g.url.match(/(?:reel\/|videos\/|v=)(\d{8,})/),btn=`<p style="text-align:center;margin-top:12px"><a class="btn f sm" href="${g.url}" target="_blank" rel="noopener">Watch on Facebook</a></p>`;
+ return show(ok?`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent('https://www.facebook.com/reel/'+m[1]+'/')}&show_text=false&width=380&t=0" width="380" height="676" scrolling="no" frameborder="0" style="width:min(100%,380px);height:min(80vh,676px);aspect-ratio:auto;margin:auto;display:block;border:0" allow="autoplay;clipboard-write;encrypted-media;picture-in-picture;web-share" allowfullscreen></iframe>${btn}`:`<div style="text-align:center;padding:24px"><p class="mu">This kind of link cannot play inside the site.</p>${btn}</div>`)}
 if(g.type=='video'&&g.url)return show(`<p style="text-align:center"><a class="btn f" href="${g.url}" target="_blank" rel="noopener">Open video</a></p>`);
 show(`<img src="${imgUrl(g.image||g.url)}" alt="${esc(g.title)}">`)}
 function closeM(){$('md').classList.remove('on');$('mb').innerHTML=''}
@@ -48,13 +50,14 @@ function closeF(){$('fm').classList.remove('on')}
 Store.pubInit().then(l=>{$('pi').innerHTML=l.length?l.map(i=>`<div class="card"><small>${esc(i.type)}</small><br><b>${esc(i.name)}</b><br><span class="mu">${esc(i.area)} · ${esc(i.status)}</span></div>`).join(''):''});
 /* under-development popup */
 function soon(){const s=$('soon');s.classList.add('on');clearTimeout(soon.t);soon.t=setTimeout(()=>s.classList.remove('on'),2600)}
-document.addEventListener('click',e=>{if(D.site.soon==='off')return;const t=e.target.closest('.what>div,.ev,.btn.sm:not(#mail):not([onclick]),[data-soon]');if(t){e.preventDefault();soon()}});
+document.addEventListener('click',e=>{if(D.site.soon==='off')return;const t=e.target.closest('.what>div,.ev,a.btn.sm[href^=\"#\"],[data-soon]');if(t){e.preventDefault();soon()}});
 $('sub').addEventListener('submit',e=>{e.preventDefault();if(D.site.soon==='off')return e.target.reset();soon()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeM();closeF()}if($('md').classList.contains('on')&&PL.length){if(e.key=='ArrowRight')lb(li+1);if(e.key=='ArrowLeft')lb(li-1)}});
+if(D.voices&&D.voices.length){$('voices').hidden=false;$('vs').innerHTML=D.voices.map(v=>`<div class="card"><p class="serif">“${esc(v.text)}”</p><b>${esc(v.name)}</b><small>${esc(v.role)}</small></div>`).join('')}
 draw();drawP();
 /* motion */
-document.querySelectorAll('.what>div,.stats>div,.meet>div,.sec,.three,.row2').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%5)*60+'ms'});
+document.querySelectorAll('.what>div,.stats>div,.meet>div,.voices>div,.ev').forEach((e,i)=>{e.classList.add('rv');e.style.transitionDelay=(i%5)*60+'ms'});
 const cnt=el=>{const n=parseFloat(el.dataset.n)||0,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(e.target)}}),{threshold:.08});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-addEventListener('scroll',()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;$('prog').style.width=(m>0?y/m*100:0)+'%';$('nav').classList.toggle('sc',y>40);$('top').classList.toggle('on',y>600)},{passive:true});
+addEventListener('scroll',()=>{const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;$('prog').style.width=(m>0?y/m*100:0)+'%';$('nav').classList.toggle('sc',y>40);$('top').classList.toggle('on',y>600);$('fab').classList.toggle('off',y<500||$('ftr').getBoundingClientRect().top<innerHeight-40)},{passive:true});
