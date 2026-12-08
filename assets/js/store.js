@@ -18,7 +18,8 @@ stats:[{num:'250',suffix:'+',label:'Videos'},{num:'50',suffix:'K+',label:'Follow
 latest:{title:'Watch the latest story',sub:'A moment from the journey, in Rigan\'s own words.',url:'',image:''},
 photos:[],
 meet:{title:'MEET RIGAN',sub:'Your Ideas. Your Voice. One Conversation.',text:'Would you like to meet Rigan? Have an idea to share, a question to ask, or something important to discuss? Send your request to our team.'},
-site:{soon:'on',footer:'© 2026 Rigan Speaks. All rights reserved.'}
+voices:[],
+site:{soon:'on',logo:'',footer:'© 2026 Rigan Speaks. All rights reserved.'}
 };
 let _sb=null;
 function sbc(){if(_sb)return _sb;if(!window.supabase||!window.SB_URL||window.SB_URL.startsWith('YOUR'))return null;return _sb=supabase.createClient(SB_URL,SB_KEY)}
