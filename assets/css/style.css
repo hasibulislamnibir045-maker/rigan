@@ -100,3 +100,21 @@ nav{transition:.3s}nav.sc{background:rgba(0,0,0,.88)}nav.sc .wrap{height:50px}.w
 .nv{position:absolute;top:50%;background:rgba(0,0,0,.6);border:0;color:#fff;font-size:34px;width:46px;height:46px;border-radius:50%;cursor:pointer}.nv.l{left:10px}.nv.r{right:10px}
 .pi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:18px}.pi>div{padding:16px}.pi small{color:var(--or2)}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.latest,.meet{grid-template-columns:1fr}.mas{columns:2 140px}.fab{padding:10px 16px}}
+/* v3 polish */
+[hidden]{display:none!important}
+.brush{display:none}
+.sec{padding:40px 0}.three{border:0;padding:40px 0}
+.rv{transition:opacity .6s,transform .6s}
+.logo{display:flex;align-items:center;gap:8px;white-space:nowrap}.lgi{height:34px;width:auto;display:block}
+.soc svg{width:16px;height:16px;fill:currentColor}.soc a{color:#ddd}.soc a:hover{color:var(--or)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:10px}
+.pg .mi{margin:0;border-radius:14px}.pg .mi img{width:100%;height:100%;object-fit:cover}
+.pg .mi:first-child{grid-column:span 2;grid-row:span 2}
+.fab{padding:10px 18px;font-size:12px;transition:.3s}.fab.off{opacity:0;pointer-events:none;transform:translateY(10px)}
+.scrl{display:flex;align-items:center;gap:10px;margin-top:34px;font-size:12px;color:var(--mu)}
+.scrl i{width:16px;height:26px;border:1.5px solid #888;border-radius:9px;position:relative}
+.scrl i:after{content:"";position:absolute;left:50%;top:5px;width:2px;height:5px;background:var(--or);transform:translateX(-50%);animation:sc 1.8s infinite}
+@keyframes sc{50%{top:12px;opacity:.2}}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.voices .card{padding:22px}.voices p{font-size:17px;line-height:1.5}.voices b{display:block;margin-top:14px}.voices small{color:var(--mu)}
+.three.j{align-items:center}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.scrl{display:none}}
