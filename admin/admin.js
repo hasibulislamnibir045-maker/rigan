@@ -3,16 +3,17 @@ const S={
 hero:{l:'Hero',f:[['kicker','Top line'],['title1','Title (white)'],['title2','Title (orange)'],['tagline','Tagline','ta'],['btn1','Button 1'],['btn2','Button 2'],['quote','Quote','ta'],['image','Hero portrait','img']]},
 about:{l:'About',f:[['title','Heading'],['name','Name (script)'],['text','Biography','ta'],['image','Portrait','img']]},
 what:{l:'What I Do',list:1,f:[['icon','Icon name: dumbbell, ball, people, plane, mic, star'],['title','Title']],n:{icon:'⭐',title:'New'}},
-gallery:{l:"Rigan's World",list:1,f:[['title','Title'],['cat','Category'],['type','Type','sel',['photo','video']],['url','YouTube link (video) or Drive link (photo)'],['image','Thumbnail / photo','img'],['views','Views label']],n:{title:'New item',cat:'Moments',type:'photo',url:'',image:'',views:''}},
+gallery:{l:"Rigan's World",list:1,f:[['title','Title'],['cat','Category'],['type','Type','sel',['photo','video']],['url','YouTube link, Facebook link like facebook.com/reel/123456 (share links do not play), or Drive link for photos'],['image','Thumbnail / photo','img'],['views','Views label']],n:{title:'New item',cat:'Moments',type:'photo',url:'',image:'',views:''}},
 journey:{l:'Journey',list:1,f:[['year','Year'],['title','Title'],['text','Description','ta'],['image','Image','img']],n:{year:'2025',title:'New milestone',text:'',image:''}},
 events:{l:'Events',list:1,f:[['day','Day'],['month','Month'],['title','Title'],['place','Location'],['tag','Tagline'],['image','Poster','img']],n:{day:'1',month:'JAN',title:'New event',place:'',tag:'',image:''}},
 stats:{l:'Stats',list:1,f:[['num','Number'],['suffix','Suffix (+, K+)'],['label','Label']],n:{num:'10',suffix:'+',label:'New stat'}},
-latest:{l:'Latest Story',f:[['title','Title'],['sub','Short text','ta'],['url','YouTube / Facebook reel link'],['image','Thumbnail','img']]},
+latest:{l:'Latest Story',f:[['title','Title'],['sub','Short text','ta'],['url','YouTube link, or Facebook link like facebook.com/reel/123456 (share links do not play)'],['image','Thumbnail','img']]},
 photos:{l:'Photo Gallery',list:1,f:[['title','Title'],['cat','Category'],['image','Photo','img']],n:{title:'',cat:'Moments',image:''}},
 meet:{l:'Meet Rigan',f:[['title','Heading'],['sub','Sub heading'],['text','Description','ta']]},
 requests:{l:'Requests',f:[]},
+voices:{l:'Kind Words',list:1,f:[['text','Quote','ta'],['name','Name'],['role','Role']],n:{text:'',name:'',role:''}},
 social:{l:'Social & Contact',f:[['youtube','YouTube URL'],['facebook','Facebook URL'],['instagram','Instagram URL'],['tiktok','TikTok URL'],['email','Email (mailto:you@mail.com)']]},
-site:{l:'Settings',f:[['soon','Under-development popup','sel',['on','off']],['footer','Footer text']]}};
+site:{l:'Settings',f:[['logo','Logo image (replaces the R)','img'],['soon','Under-development popup','sel',['on','off']],['footer','Footer text']]}};
 let tab='hero';
 const esc=s=>String(s??'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 const isData=v=>String(v||'').startsWith('data:');
